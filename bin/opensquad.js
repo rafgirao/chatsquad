@@ -40,6 +40,9 @@ if (command === 'init') {
   const args = positionals.slice(2);
   const result = await skillsCli(subcommand, args, process.cwd());
   if (!result.success) process.exitCode = 1;
+} else if (command === 'chat') {
+  // npx opensquad chat — Start chat bot (Telegram, WhatsApp, Slack, etc.)
+  await import('../chat/bot.js');
 } else if (command === 'agents') {
   const subcommand = positionals[1];
   const args = positionals.slice(2);
@@ -60,6 +63,7 @@ if (command === 'init') {
     npx opensquad agents install <name>   Install a predefined agent
     npx opensquad agents remove <name>    Remove an agent
     npx opensquad agents update           Update all agents
+    npx opensquad chat                    Start chat bot (set CHAT_VENDOR in .env)
 
   Learn more: https://github.com/renatoasse/opensquad
   `);
